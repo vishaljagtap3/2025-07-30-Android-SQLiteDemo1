@@ -13,7 +13,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         dbUtil = DBUtil(this)
-        //dbUtil.setUpDatabase()
+        try {
+            dbUtil.setUpDatabase()
+        }
+        catch (e : Exception) {
+        }
 
         /*
         var isAdded = dbUtil.addProduct(
@@ -38,10 +42,63 @@ class MainActivity : AppCompatActivity() {
         )
         Log.e("tag", "Record: ${isAdded}")
          */
-        val products = dbUtil.fetchProducts();
+       /* var products = dbUtil.fetchProducts();
         for(product in products) {
             Log.e("tag", product.toString())
         }
+
+        val isUpdated = dbUtil.updateProductPriceAndQuantity(1, 123.34, 88)
+        Log.e("tag", "Updated: $isUpdated")
+
+        products = dbUtil.fetchProducts();
+        for(product in products) {
+            Log.e("tag", product.toString())
+        }
+
+        val isDeleted = dbUtil.deleteProduct(1)
+        Log.e("tag", "Deleted: $isDeleted")
+
+        products = dbUtil.fetchProducts();
+        for(product in products) {
+            Log.e("tag", product.toString())
+        }*/
+
+       /* dbUtil.addCategory("Laptops") //1
+        dbUtil.addCategory("Android Phones") //2
+        dbUtil.addCategory("Television") //3
+
+        dbUtil.addProduct(
+            PostProduct(
+                "Macbook Pro",
+                1200.3,
+                20,
+                1
+            )
+        )
+
+        dbUtil.addProduct(
+            PostProduct(
+                "Asus RT",
+                1240.2,
+                10,
+                1
+            )
+        )
+
+        dbUtil.addProduct(
+            PostProduct(
+                "One Plus 14",
+                880.9,
+                30,
+                2
+            )
+        )*/
+
+        val products = dbUtil.fetchProductsNew()
+        for(product in products) {
+            Log.e("tag", product.toString())
+        }
+
 
     }
 }
